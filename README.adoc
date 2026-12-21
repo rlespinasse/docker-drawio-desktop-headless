@@ -205,14 +205,17 @@ for days.  A duration of 0 disables the associated timeout.
 | `true`
 
 | **DRAWIO_CONFIG**
-| Inline JSON configuration passed through to Draw.io Desktop
-(see https://github.com/jgraph/drawio-desktop#configuration[drawio-desktop configuration]),
-e.g. `-e DRAWIO_CONFIG='{"defaultFonts":["Humor Sans"]}'`.
+| Inline JSON configuration, read by Draw.io Desktop
+(see https://github.com/jgraph/drawio-desktop[drawio-desktop] for the supported keys).
+Either `{"defaults": {...}, "enforced": {...}}`, or plain values which are all defaults,
+e.g. `-e DRAWIO_CONFIG='{"defaultFonts":["Helvetica"]}'`.
+Invalid JSON is logged and ignored.
 | _unset_
 
 | **DRAWIO_CONFIG_FILE**
-| Path (inside the container) to a JSON configuration file read by Draw.io Desktop.
+| Absolute path, inside the container, of a JSON configuration file (same format as `DRAWIO_CONFIG`).
 Mount it with a volume, e.g. `-v "$(pwd)/config.json:/config.json" -e DRAWIO_CONFIG_FILE=/config.json`.
+When both are set, `DRAWIO_CONFIG` takes precedence over `DRAWIO_CONFIG_FILE`.
 | _unset_
 
 | **SCRIPT_DEBUG_MODE**
