@@ -75,6 +75,7 @@ ENV XVFB_DISPLAY=":42"
 ENV XVFB_OPTIONS="-nolisten unix"
 ENV ELECTRON_ENABLE_LOGGING="false"
 ENV SCRIPT_DEBUG_MODE="false"
+# DRAWIO_CONFIG / DRAWIO_CONFIG_FILE are read by drawio-desktop itself; they are intentionally unset by default and passed through as-is.
 
 ENTRYPOINT [ "/opt/drawio-desktop/entrypoint.sh" ]
 CMD [ "--help" ]
